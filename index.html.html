@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>geraris pulsa 20 ribu!! </title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+}
+header {
+    background: #ff6f00;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+.container {
+    max-width: 540px;
+    margin: 30px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.1);
+}
+label {
+    font-weight: bold;
+    margin-top: 12px;
+    display: block;
+}
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+button {
+    background: #ff6f00;
+    color: white;
+    border: none;
+    margin-top: 20px;
+    font-size: 16px;
+}
+.gender label {
+    font-weight: normal;
+    margin-right: 15px;
+}
+.info-box {
+    background: #ff6f00;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 14px;
+}
+.success {
+    display: none;
+    background: #ff6f00;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+.code {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff6f00;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Klaim Pulsa 20 ribu🧧</p>
+    <p>Special Tahun Baru</p>
+</header>
+
+<div class="container">
+
+<label>Nama Lengkap</label>
+<input id="nama" placeholder="Nama lengkap">
+
+<label>Gender</label>
+<div class="gender">
+    <label><input type="radio" name="gender" value="Pria"> Pria</label>
+    <label><input type="radio" name="gender" value="Wanita"> Wanita</label>
+</div>
+
+<label>Email</label>
+<input id="email" type="email">
+
+<label>Nomor Telphone</label>
+<input id="wa" type="tel">
+
+<button onclick="kirim()">Klaim Pulsa</button>
+
+<div class="success" id="hasil">
+    ✅ Data berhasil dikirim!  
+    <div class="code" id="kode"></div>
+</div>
+
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOi3LPafarFvn1A0lJQgBfUZJXf5zN9oG6OjFdnLd7XYPRVM45OLjo58v7lSgwmdk9OA/exec";
+
+// deteksi device
+const ua = navigator.userAgent;
+
+let device = /Mobi|Android/i.test(ua) ? "Mobile" : "Desktop";
+let os = "Unknown";
+if (/Android/i.test(ua)) os = "Android";
+else if (/iPhone|iPad/i.test(ua)) os = "iOS";
+else if (/Windows/i.test(ua)) os = "Windows";
+else if (/Mac/i.test(ua)) os = "MacOS";
+
+let browser = "Unknown";
+if (/Chrome/i.test(ua)) browser = "Chrome";
+else if (/Safari/i.test(ua) && !/Chrome/i.test(ua)) browser = "Safari";
+else if (/Firefox/i.test(ua)) browser = "Firefox";
+else if (/Edg/i.test(ua)) browser = "Edge";
+
+document.getElementById("device").innerText = "📱 Device: " + device;
+document.getElementById("os").innerText = "💻 OS: " + os;
+document.getElementById("browser").innerText = "🌐 Browser: " + browser;
+
+function kirim() {
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let wa = document.getElementById("Nomor Telphone").value;
+    
+    let voucher = document.getElementById("Klaim Pulsa").value;
+
+    let gender = "Pria/Wanita";
+    document.querySelectorAll("input[name='gender']").forEach(e => {
+        if (e.checked) gender = e.value;
+    });
+
+    if (!nama || !email || !Nomor Telphone || !gender ) {
+        alert("Mohon lengkapi semua data.");
+        return;
+    }
+
+    let kodeVoucher = voucher + "-" + Math.floor(1000 + Math.random() * 9000);
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+            nama,
+            gender,
+            email,
+            wa,
+            pekerjaan,
+            voucher,
+            device,
+            os,
+            browser
+        })
+    });
+
+    document.getElementById("kode").innerText = kodeVoucher;
+    document.getElementById("hasil").style.display = "block";
+}
+</script>
+
+</body>
+</html>
